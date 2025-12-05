@@ -11,27 +11,31 @@ https://docs.nginx.com/nginx-gateway-fabric/install/helm/
 3. Helm installed and configured
 4. Gateway API CRDs installed on the cluster
 
-# First , Install custom CRD's from Nginx
-kubectl kustomize "https://github.com/nginx/nginx-gateway-fabric/config/crd/gateway-api/experimental?ref=v2.2.1" | kubectl apply -f -
+
 
 # Steps to install NGINX Gateway API using Helm
-1. Add NGINX Helm repository
+1. First , Install custom CRD's from Nginx
+    ```
+    kubectl kustomize "https://github.com/nginx/nginx-gateway-fabric/config/crd/gateway-api/experimental?ref=v2.2.1" | kubectl apply -f -
+    ```
+
+2. Add NGINX Helm repository
    ```
    helm repo add nginx-stable https://helm.nginx.com/stable
    helm repo update
    ```
 
-2. Create a namespace for NGINX Gateway API
+3. Create a namespace for NGINX Gateway API
    ```
     kubectl create namespace nginx-gateway
     ```
 
-3. Install NGINX Gateway API using Helm
+4. Install NGINX Gateway API using Helm
     ```
     helm install ngf oci://ghcr.io/nginx/charts/nginx-gateway-fabric --create-namespace -n nginx-gateway
     ```
 
-4. Verify the installation
+5. Verify the installation
     Gateway Class created
     ```
     kubectl get gatewayclasses.gateway.networking.k8s.io -o wide
@@ -48,17 +52,17 @@ kubectl kustomize "https://github.com/nginx/nginx-gateway-fabric/config/crd/gate
     ngf-nginx-gateway-fabric   1/1     1            1           20h
     ```
 
-5. Apply the Nginx-deployment manifests
+6. Apply the Nginx-deployment manifests
     ```
     kubectl apply -f Nginx-manifests/
     ```
 
-6. Apply the Gateway & httproute for deployment
+7. Apply the Gateway & httproute for deployment
     ```
     kubectl apply -f GatewayAPI/
     ```
 
-7.  verify the Gateway is working correctly
+8.  verify the Gateway is working correctly
 
     ```
     curl http://k8s-gwapingi-gwapingi-c8c42e1632-303dfb06054b0261.elb.ap-south-1.amazonaws.com
